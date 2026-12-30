@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6e15f1778edfa625ca0e08aca3575a65, type: 3}
+  m_Name: WoodAxe
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemName: WoodAxe
+  description: 
+  icon: {fileID: -451882196510467987, guid: fa98ca8f6501a413c8b927ae12736667, type: 3}
+  category: 2
+  maxStack: 1
+  worldPrefab: {fileID: 0}
+  isConsumable: 0
+  healthRestore: 0
+  hungerRestore: 0
+  thirstRestore: 0
