@@ -1,0 +1,37 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emory[Cc]aptures/
+/[Rr]ecordings/
+.utmp/
+
+# Unity crash recovery
+/[Aa]ssets/_Recovery/
+/[Aa]ssets/_Recovery.meta
+
+# Blender backups
+/[Aa]ssets/**/*.blend1
+/[Aa]ssets/**/*.blend1.meta
+
+# IDE & build artifacts
+.vs/
+.gradle/
+ExportedObj/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.user
+*.userprefs
+*.pidb
+*.pidb.meta
+*.DotSettings.user
+sysinfo.txt
+*.apk
+*.aab
+*.unitypackage
