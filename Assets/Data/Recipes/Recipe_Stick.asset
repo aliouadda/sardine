@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf663d6248d0f24cbb3f1eb9510d04c9, type: 3}
   m_Name: Recipe_Stick
   m_EditorClassIdentifier: Assembly-CSharp::CraftingRecipe
-  recipeName: 
+  recipeName: Stick
   ingredients:
   - item: {fileID: 11400000, guid: 886fb4c91fa91f424a5a254a380d3efe, type: 2}
     amount: 1
