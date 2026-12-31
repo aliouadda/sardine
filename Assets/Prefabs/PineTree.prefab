@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &429507546866106168
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.6735196
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.8320687
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -9.749139
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      propertyPath: m_Name
+      value: PineTree
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8348056993964064068}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6454184412158705632}
+  m_SourcePrefab: {fileID: 100100000, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+--- !u!1 &663299113151922793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: e6cffb3d670361bdc8b53198a21e74b0, type: 3}
+  m_PrefabInstance: {fileID: 429507546866106168}
+  m_PrefabAsset: {fileID: 0}
+--- !u!136 &8348056993964064068
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663299113151922793}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.3
+  m_Height: 5
+  m_Direction: 1
+  m_Center: {x: 0, y: 2.2, z: 0}
+--- !u!114 &6454184412158705632
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 663299113151922793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59400e759be57dd7eb69d937c46fa388, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChoppableTree
+  maxHealth: 75
+  logPrefab: {fileID: 3840911357454614498, guid: 40a0441281b61788ba3a2b64407051f1, type: 3}
+  logCount: 3
+  spawnHeight: 0.9
+  spawnRadius: 0.45
+  popForce: 2.2
+  popUpwardForce: 2.5
+  stumpPrefab: {fileID: 2994823674191580501, guid: 0f1c54faf46e6c4178c859e5f32777f0, type: 3}
+  stumpYOffset: -0.04
+  shakeDuration: 0.14
+  shakeAngle: 3.5

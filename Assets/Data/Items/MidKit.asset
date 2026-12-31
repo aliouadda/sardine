@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6e15f1778edfa625ca0e08aca3575a65, type: 3}
-  m_Name: Apple
+  m_Name: MidKit
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemName: CannedFood
+  itemName: MidKit
   description: 
-  icon: {fileID: 1544078498908747049, guid: 33059bca0e622b541857cc9d4e24f484, type: 3}
+  icon: {fileID: 7949801567183033620, guid: 7e71d801dcb6f72e1bef5c47ffd38d2a, type: 3}
   category: 0
   maxStack: 10
-  worldPrefab: {fileID: 3759317588038182906, guid: 092a5ad30b56741a6847b08b84003077, type: 3}
+  worldPrefab: {fileID: 0}
   isConsumable: 1
-  healthRestore: 5
-  hungerRestore: 25
+  healthRestore: 25
+  hungerRestore: 0
   thirstRestore: 0

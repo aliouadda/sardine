@@ -1,19 +1,9 @@
 fileFormatVersion: 2
-guid: 1f5d2a340fe151daab2b7cf839163b1d
+guid: bef3b02144365b3f0b57184f35b1b5a6
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
-  externalObjects:
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: StoneAxe_Palette
-    second: {fileID: 2100000, guid: 0983bed387614d547acac51a970c3f73, type: 2}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: stone_axe_palette
-    second: {fileID: 2800000, guid: 902b1b54977f7456eb8da0f459141e6d, type: 3}
+  externalObjects: {}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -50,7 +40,7 @@ ModelImporter:
     useSRGBMaterialColor: 1
     sortHierarchyByName: 1
     preBakeConvexCollisionMesh: 0
-    preBakeTriangleCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 1
     importPhysicalCameras: 1
     importVisibility: 1
     importBlendShapes: 1

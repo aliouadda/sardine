@@ -17,7 +17,7 @@ MonoBehaviour:
   icon: {fileID: -451882196510467987, guid: fa98ca8f6501a413c8b927ae12736667, type: 3}
   category: 2
   maxStack: 1
-  worldPrefab: {fileID: 0}
+  worldPrefab: {fileID: 526529357982912821, guid: e89929919a1ddf993a59d2247e56981f, type: 3}
   isConsumable: 0
   healthRestore: 0
   hungerRestore: 0
