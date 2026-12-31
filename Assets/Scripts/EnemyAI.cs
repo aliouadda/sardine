@@ -91,7 +91,8 @@ public class EnemyAI : MonoBehaviour
         float dist = _playerTarget != null
             ? Vector3.Distance(transform.position, _playerTarget.position)
             : Mathf.Infinity;
-
+        if (_playerTarget != null && Campfire.Protects(_playerTarget.position))
+            dist = Mathf.Infinity;
         bool canSeePlayer = _playerTarget != null && (!requireLineOfSight || HasLineOfSight());
 
         switch (_state)
