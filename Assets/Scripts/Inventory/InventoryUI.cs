@@ -11,6 +11,8 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private Transform slotContainer;
     [SerializeField] private InventorySlotUI slotPrefab;
 
+    private PlayerStats _playerStats;
+
     public static bool IsOpen { get; private set; }
     public static bool ClosedThisFrame => Time.frameCount == _lastClosedFrame;
 
@@ -24,6 +26,7 @@ public class InventoryUI : MonoBehaviour
 
         if (inventory == null) inventory = FindAnyObjectByType<InventorySystem>();
         if (inventoryPanel != null) inventoryPanel.SetActive(false);
+        _playerStats = FindAnyObjectByType<PlayerStats>();
     }
 
     private void OnEnable()
@@ -48,6 +51,13 @@ public class InventoryUI : MonoBehaviour
     {
         var kb = Keyboard.current;
         if (kb == null) return;
+
+        // No opening or closing after death: closing would re-enable movement
+        if (_playerStats != null && _playerStats.IsDead)
+        {
+            if (IsOpen) Close(restoreGameplayState: false);
+            return;
+        }
 
         // If Pause or Game Over froze time while open, tuck the panel away cleanly
         if (Time.timeScale == 0f)

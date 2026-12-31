@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -119,8 +120,23 @@ public class PerlinMapGenerator : MonoBehaviour
         UpdateWaterPlane();
         SpawnProps();
 
+        if (Application.isPlaying)
+            RebuildNavMesh();
+
         if (Application.isPlaying && playerToPlace != null)
             PlacePlayerAtCenter();
+    }
+
+    private void RebuildNavMesh()
+    {
+        
+        NavMeshSurface surface = FindAnyObjectByType<NavMeshSurface>();
+        if (surface == null) return;
+
+        Physics.SyncTransforms();
+        surface.useGeometry = UnityEngine.AI.NavMeshCollectGeometry.PhysicsColliders;
+        surface.BuildNavMesh();
+        surface.BuildNavMesh();
     }
 
     public void ClearProps()
@@ -132,7 +148,10 @@ public class PerlinMapGenerator : MonoBehaviour
         {
             GameObject child = propsRoot.GetChild(i).gameObject;
             if (Application.isPlaying)
+            {
+                child.SetActive(false); // Destroy is deferred; keep old props out of the NavMesh bake
                 Destroy(child);
+            }
             else
                 DestroyImmediate(child);
         }

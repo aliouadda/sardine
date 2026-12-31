@@ -12,6 +12,8 @@ public class CraftingUI : MonoBehaviour
     [SerializeField] private Transform rowContainer;
     [SerializeField] private CraftingRowUI rowPrefab;
 
+    private PlayerStats _playerStats;
+
     public static bool IsOpen { get; private set; }
     public static bool ClosedThisFrame => Time.frameCount == _lastClosedFrame;
 
@@ -33,6 +35,7 @@ public class CraftingUI : MonoBehaviour
         if (craftingSystem == null) craftingSystem = FindAnyObjectByType<CraftingSystem>();
         if (inventory == null) inventory = FindAnyObjectByType<InventorySystem>();
         if (craftingPanel != null) craftingPanel.SetActive(false);
+        _playerStats = FindAnyObjectByType<PlayerStats>();
     }
 
     private void OnEnable()
@@ -57,6 +60,13 @@ public class CraftingUI : MonoBehaviour
     {
         var kb = Keyboard.current;
         if (kb == null) return;
+
+        // No opening or closing after death: closing would re-enable movement
+        if (_playerStats != null && _playerStats.IsDead)
+        {
+            if (IsOpen) Close(restoreGameplayState: false);
+            return;
+        }
 
         // Tuck away automatically if Main Menu, Pause, or Death froze time
         if (Time.timeScale == 0f)

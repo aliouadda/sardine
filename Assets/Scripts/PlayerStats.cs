@@ -115,6 +115,12 @@ public class PlayerStats : MonoBehaviour
     }
 
     public void RestartGame(){
+        var menu = FindAnyObjectByType<GameMenuManager>();
+        if (menu != null){
+            menu.RestartGame();
+            return;
+        }
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 

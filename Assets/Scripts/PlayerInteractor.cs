@@ -26,7 +26,7 @@ public class PlayerInteractor : MonoBehaviour
     }
 
     private void Update(){
-        if (InventoryUI.IsOpen || CraftingUI.IsOpen)
+        if (GameMenuManager.IsMenuOpen || InventoryUI.IsOpen || CraftingUI.IsOpen)
         {
             _currentItem = null;
             SetPrompt(null);

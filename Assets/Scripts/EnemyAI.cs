@@ -39,28 +39,37 @@ public class EnemyAI : MonoBehaviour
     private State _state = State.Patrol;
     private float _waitTimer;
     private float _attackTimer;
+    private Vector3 _home;
+    private bool _placed;
 
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
+        _home = transform.position;
 
         if (playerStats == null)
-            playerStats = FindFirstObjectByType<PlayerStats>();
+            playerStats = FindAnyObjectByType<PlayerStats>();
 
         if (dayNightCycle == null)
-            dayNightCycle = FindFirstObjectByType<DayNightCycle>();
+            dayNightCycle = FindAnyObjectByType<DayNightCycle>();
 
         if (playerStats != null)
             _playerTarget = playerStats.transform;
     }
 
-    private void Start()
-    {
-        PickNewPatrolPoint();
-    }
-
     private void Update()
     {
+        // The NavMesh is built at runtime, so snap onto it once it exists
+        if (!_placed)
+        {
+            if (!NavMesh.SamplePosition(_home, out NavMeshHit start, 20f, NavMesh.AllAreas) || !_agent.Warp(start.position))
+                return;
+
+            _home = start.position;
+            _placed = true;
+            PickNewPatrolPoint();
+        }
+
         if (!_agent.isOnNavMesh)
             return;
 
@@ -151,7 +160,7 @@ public class EnemyAI : MonoBehaviour
         for (int i = 0; i < 8; i++)
         {
             Vector2 circle = Random.insideUnitCircle * patrolRadius;
-            Vector3 candidate = new Vector3(circle.x, 0f, circle.y);
+            Vector3 candidate = _home + new Vector3(circle.x, 0f, circle.y);
 
             if (NavMesh.SamplePosition(candidate, out NavMeshHit hit, sampleDistance, NavMesh.AllAreas))
             {
