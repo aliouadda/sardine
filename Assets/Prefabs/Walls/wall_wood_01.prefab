@@ -59,6 +59,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03bf8342d09cf5d81bb88aa06f6807fb, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8244646293880447032}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03bf8342d09cf5d81bb88aa06f6807fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7970439876829366756}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 03bf8342d09cf5d81bb88aa06f6807fb, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6138789864604201543}
   m_SourcePrefab: {fileID: 100100000, guid: 03bf8342d09cf5d81bb88aa06f6807fb, type: 3}
 --- !u!1 &6556764574021451322 stripped
 GameObject:
@@ -84,6 +90,36 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 4919674677135594563, guid: 03bf8342d09cf5d81bb88aa06f6807fb, type: 3}
+--- !u!114 &7970439876829366756
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6556764574021451322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47477c7a1e11b1a0bb7da5f08164ab70, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlacedWall
+  distance: 2.5
+  yawOffset: 0
+--- !u!208 &6138789864604201543
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6556764574021451322}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 1.5000001, y: 0.120000005, z: 1.4000001}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 1.4000001}
+  m_TimeToStationary: 0.5

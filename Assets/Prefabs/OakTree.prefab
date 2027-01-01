@@ -103,6 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59400e759be57dd7eb69d937c46fa388, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChoppableTree
+  chopClip: {fileID: 8300000, guid: 205e8414efb5b3624bbac9868db7ea15, type: 3}
   maxHealth: 75
   logPrefab: {fileID: 3840911357454614498, guid: 40a0441281b61788ba3a2b64407051f1, type: 3}
   logCount: 3

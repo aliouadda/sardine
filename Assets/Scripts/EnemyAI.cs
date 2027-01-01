@@ -6,6 +6,8 @@ public class EnemyAI : MonoBehaviour
 {
     private enum State { Patrol, Chase, Attack }
 
+    [SerializeField] private AudioClip growlClip;
+
     [Header("References")]
     [SerializeField] private PlayerStats playerStats;
     [SerializeField] private DayNightCycle dayNightCycle;
@@ -103,7 +105,10 @@ public class EnemyAI : MonoBehaviour
                 UpdatePatrol();
 
                 if (dist <= detectRange && canSeePlayer)
+                    {
                     _state = State.Chase;
+                    if (growlClip) AudioSource.PlayClipAtPoint(growlClip, transform.position);
+                }
                 break;
 
             case State.Chase:

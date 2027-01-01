@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ChoppableTree : MonoBehaviour, IHittable
 {
+    [SerializeField] private AudioClip chopClip;
     [Header("Health")]
     [SerializeField] private float maxHealth = 75f; // 3 hits at 25 axe damage
 
@@ -36,6 +37,7 @@ public class ChoppableTree : MonoBehaviour, IHittable
     public void OnHit(float damage, Vector3 hitPoint, Vector3 hitNormal)
     {
         if (_isFelled) return;
+        if (chopClip) AudioSource.PlayClipAtPoint(chopClip, hitPoint);
 
         _currentHealth -= damage;
 
