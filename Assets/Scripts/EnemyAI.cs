@@ -44,6 +44,12 @@ public class EnemyAI : MonoBehaviour
     private Vector3 _home;
     private bool _placed;
 
+    private void DealDamage()
+    {
+        if (enabled && Vector3.Distance(transform.position, _playerTarget.position) <= attackRange * 1.3f)
+            playerStats.TakeDamage(attackDamage);
+    }
+
     private void Awake()
     {
         _agent = GetComponent<NavMeshAgent>();
@@ -141,7 +147,9 @@ public class EnemyAI : MonoBehaviour
 
                 if (_attackTimer <= 0f)
                 {
-                    playerStats.TakeDamage(attackDamage);
+                    GetComponent<EnemyAnimator>().PlayAttack();
+                    Invoke(nameof(DealDamage), 0.5f);
+                    
                     _attackTimer = attackCooldown;
                 }
                 break;
